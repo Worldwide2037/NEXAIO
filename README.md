@@ -17,13 +17,12 @@ body{font-family:'Vazirmatn',system-ui,sans-serif;background:var(--bg);color:var
 .topbar-right{display:flex;align-items:center;gap:4px}
 .icon-btn{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;border-radius:10px;color:var(--tx2);cursor:pointer;transition:all var(--tr);flex-shrink:0}
 .icon-btn:hover{background:var(--bg4);color:var(--tx)}
-.icon-btn:active{background:var(--bg5);transform:scale(.94)}
 .icon-btn.active{background:var(--acs);color:var(--ac)}
 .icon-btn svg{width:20px;height:20px}
 main{flex:1;display:flex;overflow:hidden;position:relative}
-#sidebar{width:250px;background:var(--bg2);border-left:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;position:absolute;top:0;right:0;height:100%;z-index:30;transform:translateX(100%);transition:transform .25s cubic-bezier(.4,0,.2,1);box-shadow:-8px 0 32px rgba(0,0,0,.6)}
+#sidebar{width:250px;background:var(--bg2);border-left:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;position:absolute;top:0;right:0;height:100%;z-index:30;transform:translateX(100%);transition:transform .25s;box-shadow:-8px 0 32px rgba(0,0,0,.6)}
 #sidebar.open{transform:translateX(0)}
-.sidebar-head{padding:14px 14px 10px;display:flex;justify-content:space-between;align-items:center}
+.sidebar-head{padding:14px;display:flex;justify-content:space-between;align-items:center}
 .sidebar-head span{font-size:12px;font-weight:600;color:var(--tx3)}
 .btn-new-proj{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:8px;background:var(--ac);border:none;color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
 .btn-new-proj svg{width:14px;height:14px}
@@ -32,20 +31,18 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
 .project-item:hover,.project-item.active{background:var(--bg4);color:var(--tx)}
 .project-item .p-left{display:flex;align-items:center;gap:8px;overflow:hidden;flex:1}
 .project-item .p-left svg{width:15px;height:15px;flex-shrink:0;opacity:.7}
-.project-item.active .p-left svg{color:var(--ac);opacity:1}
 .project-item .p-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .project-item .p-del{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:6px;opacity:0;color:var(--tx3)}
 .project-item:hover .p-del{opacity:1}
 .project-item .p-del svg{width:14px;height:14px}
 #chatCol{width:420px;min-width:320px;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--bd);flex-shrink:0}
 #chat{flex:1;overflow-y:auto;padding:16px 14px 8px;display:flex;flex-direction:column;gap:14px}
-.msg-user{align-self:flex-start;max-width:82%;background:var(--bg4);color:var(--tx);padding:9px 14px;border-radius:16px 16px 16px 4px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word;animation:fu .25s ease}
-.msg-bot{align-self:stretch;color:var(--tx);font-size:13.5px;line-height:1.85;padding:0 2px;white-space:pre-wrap;word-wrap:break-word;animation:fu .25s ease}
+.msg-user{align-self:flex-start;max-width:82%;background:var(--bg4);color:var(--tx);padding:9px 14px;border-radius:16px 16px 16px 4px;font-size:13.5px;line-height:1.7;white-space:pre-wrap;word-wrap:break-word}
+.msg-bot{align-self:stretch;color:var(--tx);font-size:13.5px;line-height:1.85;padding:0 2px;white-space:pre-wrap;word-wrap:break-word}
 .msg-bot .bot-status{display:inline-flex;align-items:center;gap:7px;color:var(--tx2);font-size:12.5px;margin-bottom:4px}
 .msg-bot .bot-status svg{width:15px;height:15px;color:var(--ac)}
 .msg-error{align-self:center;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#fca5a5;padding:8px 14px;border-radius:10px;font-size:12px;display:flex;align-items:center;gap:8px}
 .msg-error svg{width:15px;height:15px;flex-shrink:0}
-@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .think-dots{display:inline-flex;gap:4px;align-items:center}
 .think-dots span{width:5px;height:5px;border-radius:50%;background:var(--tx3);animation:tb 1.3s ease-in-out infinite}
 .think-dots span:nth-child(2){animation-delay:.18s}
@@ -86,9 +83,10 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
 .seg-tab{padding:5px 12px;border-radius:7px;background:transparent;border:none;color:var(--tx3);font-family:inherit;font-size:12px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 .seg-tab.active{background:var(--bg4);color:var(--tx)}
 .seg-tab svg{width:14px;height:14px}
-.work-tools{margin-right:auto;display:flex;gap:2px}
+.work-tools{margin-right:auto;display:flex;gap:2px;align-items:center}
 .work-tools .icon-btn{width:32px;height:32px}
 .work-tools .icon-btn svg{width:16px;height:16px}
+.export-select{padding:5px 8px;border-radius:8px;background:var(--bg3);border:1px solid var(--bd2);color:var(--tx2);font-family:inherit;font-size:12px;cursor:pointer}
 #fileBar{display:none;padding:8px 12px;background:var(--bg2);border-bottom:1px solid var(--bd);gap:6px;overflow-x:auto;flex-shrink:0}
 #fileBar.show{display:flex}
 .file-chip{padding:4px 10px;border-radius:7px;background:var(--bg);border:1px solid var(--bd);color:var(--tx3);font-size:11.5px;font-family:'JetBrains Mono',monospace;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
@@ -115,7 +113,6 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
 #toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--bg4);border:1px solid var(--bd2);padding:10px 18px;border-radius:12px;color:var(--tx);font-size:12.5px;font-weight:500;opacity:0;transition:all .28s;z-index:3000;display:flex;align-items:center;gap:8px;pointer-events:none}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 #toast svg{width:15px;height:15px}
-/* نوار پیش‌نمایش شناور روی موبایل */
 #draftBar{position:fixed;bottom:12px;right:12px;left:12px;z-index:400;display:none;align-items:center;justify-content:space-between;gap:10px;background:var(--bg4);border:1px solid var(--ac);border-radius:16px;padding:10px 14px;box-shadow:0 8px 32px rgba(0,0,0,.6)}
 #draftBar.show{display:flex}
 #draftBar .db-text{font-size:12.5px;color:var(--tx);display:flex;align-items:center;gap:8px}
@@ -126,12 +123,9 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
   #chatCol{width:100%;height:52%;border-left:none;border-bottom:1px solid var(--bd)}
   #workCol{height:48%;position:relative}
   #workCol.full{position:fixed;inset:0;height:100%;z-index:350}
-  #workCol.full .work-top{height:50px}
   .action-pill span{display:none}
   .action-pill{padding:0 10px}
-  #workCol.full #btnFull{display:inline-flex}
 }
-#btnFull{display:inline-flex}
 </style>
 </head>
 <body>
@@ -140,7 +134,7 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
   <div class="token-card">
     <h2>توکن Gemini رو وارد کن</h2>
     <p>این توکن فقط روی همین مرورگر ذخیره می‌شه. از <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Google AI Studio</a> بگیرش.</p>
-    <input type="password" id="tokenInput" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
+    <input type="password" id="tokenInput" placeholder="AIzaSy... یا AQ..." autocomplete="off" spellcheck="false">
     <div class="t-actions">
       <button class="t-btn ghost" id="tokenCancel">انصراف</button>
       <button class="t-btn primary" id="tokenSave">ذخیره</button>
@@ -185,7 +179,7 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
     <div id="composerWrap">
       <div id="attachPreview"></div>
       <div class="composer-box">
-        <textarea id="input" placeholder="پیامت رو بنویس یا عکس بفرست..."></textarea>
+        <textarea id="input" placeholder="پیامت رو بنویس، عکس بفرست یا بگو یه مدل سه‌بعدی بساز..."></textarea>
         <div class="composer-actions">
           <button class="action-pill" id="btnAttach" title="پیوست عکس">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
@@ -226,6 +220,13 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
         </button>
       </div>
       <div class="work-tools">
+        <select class="export-select" id="exportFormat" title="فرمت خروجی مدل سه‌بعدی">
+          <option value="html">خروجی HTML</option>
+          <option value="obj">مدل OBJ (سه‌بعدی)</option>
+          <option value="glb">مدل GLB (سه‌بعدی)</option>
+          <option value="gltf">مدل GLTF (سه‌بعدی)</option>
+          <option value="json">مدل JSON (سه‌بعدی)</option>
+        </select>
         <button class="icon-btn" id="btnFull" title="تمام‌صفحه">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
         </button>
@@ -242,14 +243,14 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
     </div>
     <div id="fileBar"></div>
     <div id="workArea">
-      <iframe id="previewFrame" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-same-origin"></iframe>
+      <iframe id="previewFrame" sandbox="allow-scripts allow-modals allow-forms allow-popups allow-same-origin allow-downloads"></iframe>
       <textarea id="codeEditor" spellcheck="false"></textarea>
       <div class="empty-state" id="emptyState">
         <div class="es-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         </div>
         <h3>هنوز چیزی نساختی</h3>
-        <p>از چت بخواه چی بسازه یا عکس بفرست.</p>
+        <p>بگو چی بسازه؛ مثلاً «یه مدل سه‌بعدی سفینه بساز» یا «یه صفحه لاگین مدرن».</p>
       </div>
     </div>
   </section>
@@ -268,7 +269,7 @@ main{flex:1;display:flex;overflow:hidden;position:relative}
 <script>
 const API_BASE="https://generativelanguage.googleapis.com/v1beta/models";
 const MODEL="gemini-2.5-flash";
-const STORAGE_KEY="ai_code_builder_v6";
+const STORAGE_KEY="ai_code_builder_v7";
 const TOKEN_KEY="gemini_api_token";
 
 function getToken(){try{return localStorage.getItem(TOKEN_KEY)||""}catch{return""}}
@@ -277,7 +278,7 @@ function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 
 const $=id=>document.getElementById(id);
-const chatBox=$("chat"),input=$("input"),sendBtn=$("sendBtn"),previewFrame=$("previewFrame"),codeEditor=$("codeEditor"),fileBar=$("fileBar"),projectList=$("projectList"),sidebar=$("sidebar"),emptyState=$("emptyState"),toastEl=$("toast"),attachPreview=$("attachPreview"),fileInput=$("fileInput"),projTitle=$("projTitle"),workCol=$("workCol"),draftBar=$("draftBar");
+const chatBox=$("chat"),input=$("input"),sendBtn=$("sendBtn"),previewFrame=$("previewFrame"),codeEditor=$("codeEditor"),fileBar=$("fileBar"),projectList=$("projectList"),sidebar=$("sidebar"),emptyState=$("emptyState"),toastEl=$("toast"),attachPreview=$("attachPreview"),fileInput=$("fileInput"),projTitle=$("projTitle"),workCol=$("workCol"),draftBar=$("draftBar"),exportFormat=$("exportFormat");
 
 let state={projects:[],activeProjectId:null,activeFile:"html",thinkMode:false,searchMode:true};
 let attachedImages=[];
@@ -297,14 +298,14 @@ function closeTokenModal(){tokenModal.classList.remove("show")}
 $("tokenSave").addEventListener("click",()=>{
   const v=tokenInput.value.trim();
   if(!v)return toast("توکن نمی‌تونه خالی باشه","error");
-  if(!v.startsWith("AIza"))return toast("توکن باید با AIza شروع بشه","error");
+  if(!v.startsWith("AIza") && !v.startsWith("AQ."))return toast("توکن باید با AIza یا AQ. شروع بشه","error");
   setToken(v);closeTokenModal();toast("توکن ذخیره شد","success");
 });
 $("tokenCancel").addEventListener("click",closeTokenModal);
 tokenInput.addEventListener("keydown",e=>{if(e.key==="Enter")$("tokenSave").click()});
 $("btnToken").addEventListener("click",openTokenModal);
 
-const SYSTEM_PROMPT=`تو یک مهندس نرم‌افزار ارشد و متخصص فرانت‌اند هستی که در یک محیط ساخت اپلیکیشن زنده کار می‌کنی.
+const SYSTEM_PROMPT=`تو یک مهندس نرم‌افزار ارشد و متخصص فرانت‌اند و گرافیک سه‌بعدی هستی که در یک محیط ساخت اپلیکیشن زنده کار می‌کنی.
 قوانین:
 1. همیشه یک فایل HTML کامل و مستقل برگردان (شامل <!DOCTYPE html>، <html>، <head>، <style>، <body>، <script>).
 2. همه CSS و JS را داخل همان فایل قرار بده (inline).
@@ -312,12 +313,13 @@ const SYSTEM_PROMPT=`تو یک مهندس نرم‌افزار ارشد و متخ
 4. خروجی تو باید دقیقاً از <!DOCTYPE html> شروع شود و با </html> تمام شود.
 5. کد بدون خطا و کاملاً ریسپانسیو باشد.
 6. اگر کاربر گفت چیزی را تغییر بده، کل کد قبلی را با تغییرات جدید برگردان.
-7. از کتابخانه‌های معتبر CDN در صورت نیاز استفاده کن.
-8. هرگز از ایموجی (emoji) در کد استفاده نکن. به جای هر ایموجی از آیکون‌های SVG درون‌خطی استفاده کن.
+7. از کتابخانه‌های معتبر CDN (مثل Three.js) در صورت نیاز استفاده کن.
+8. هرگز از ایموجی در کد استفاده نکن؛ به جای آن از آیکون‌های SVG درون‌خطی استفاده کن.
 9. طراحی مدرن، تمیز، با انیمیشن‌های نرم و فونت مناسب فارسی باشد. اگر فارسی است dir="rtl" و فونت Vazirmatn.
 10. تو به اینترنت دسترسی داری و می‌توانی مستندات و اطلاعات به‌روز را جستجو کنی.
 11. اگر کاربر عکس فرستاد، تحلیل کن و بر اساس آن کد بساز یا تغییر بده.
-12. اگر درخواست غیر از کد بود، فقط متن پاسخ بده بدون HTML.`;
+12. اگر کاربر مدل سه‌بعدی خواست، یک صحنه کامل Three.js با کنترل چرخش (OrbitControls)، نورپردازی مناسب و یک شیء سه‌بعدی جذاب بساز. مدل را طوری بساز که با کتابخانه‌های GLTFExporter / OBJExporter قابل استخراج باشد؛ صحنه را روی window.scene و مدل اصلی را روی window.model بگذار تا اپ بتواند فایل سه‌بعدی را خروجی بگیرد. از سه‌بعدی‌سازی روی canvas استفاده کن که با iframe سازگار است.
+13. اگر درخواست غیر از کد بود، فقط متن پاسخ بده بدون HTML.`;
 
 function loadState(){
   try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const p=JSON.parse(raw);state={...state,...p}}}catch{}
@@ -360,7 +362,7 @@ function renderProjectList(){
 function renderChat(){
   chatBox.innerHTML="";
   const proj=currentProject();if(!proj)return;
-  if(!proj.history.length){addBotMessage("سلام. بگو چی بسازم یا عکس بفرست.",[]);return}
+  if(!proj.history.length){addBotMessage("سلام. بگو چی بسازم یا عکس بفرست. می‌تونی بگی «یه مدل سه‌بعدی سفینه بساز».",[]);return}
   proj.history.forEach(m=>{
     if(m.role==="user")addUserMessage(m.text,m.images||[]);
     else addBotMessage(m.text,m.sources||[]);
@@ -475,20 +477,10 @@ function extractSources(data){
   }catch{return[]}
 }
 
-function openDraftFullscreen(){
-  workCol.classList.add("full");
-  draftBar.classList.remove("show");
-  setTimeout(()=>{try{previewFrame.focus()}catch{}},100);
-}
-function closeDraftFullscreen(){
-  workCol.classList.remove("full");
-  draftBar.classList.remove("show");
-}
+function openDraftFullscreen(){workCol.classList.add("full");draftBar.classList.remove("show")}
+function closeDraftFullscreen(){workCol.classList.remove("full");draftBar.classList.remove("show")}
 $("btnOpenDraft").addEventListener("click",openDraftFullscreen);
-$("btnFull").addEventListener("click",()=>{
-  if(workCol.classList.contains("full"))closeDraftFullscreen();
-  else openDraftFullscreen();
-});
+$("btnFull").addEventListener("click",()=>{if(workCol.classList.contains("full"))closeDraftFullscreen();else openDraftFullscreen()});
 
 async function sendMessage(){
   const text=input.value.trim();
@@ -538,7 +530,6 @@ async function sendMessage(){
     if(result.updatedCode){
       renderCode();
       toast("پیش‌نویس آماده شد","success");
-      // باز کردن خودکار پیش‌نویس/پیش‌نمایش
       openDraftFullscreen();
       draftBar.classList.add("show");
     }
@@ -569,6 +560,82 @@ function processResponse(raw,proj){
   return{chatText:raw.trim(),updatedCode:false};
 }
 
+/* ============ خروجی مدل سه‌بعدی ============ */
+async function export3D(format){
+  const frame=previewFrame;
+  try{
+    const win=frame.contentWindow;
+    const doc=frame.contentDocument;
+    // تزریق exporterهای three.js در صورت وجود window.model
+    const hasThree=!!(win && win.THREE && win.model);
+    if(format==="html"){
+      const p=currentProject();
+      if(!p)return;
+      const h=buildFullHTML(p.files);
+      if(!h)return toast("اول چیزی بساز","error");
+      downloadBlob(h,(p.name||"app")+".html","text/html");
+      toast("HTML دانلود شد","success");
+      return;
+    }
+    if(!hasThree){
+      return toast("مدل سه‌بعدی در صحنه پیدا نشد. از مدل‌های Three.js استفاده کن.","error");
+    }
+    const model=win.model;
+    if(format==="obj"){
+      const exporter=new win.THREE.OBJExporter();
+      const str=exporter.parse(model);
+      downloadBlob(str,"model.obj","text/plain");
+      toast("فایل OBJ دانلود شد","success");
+      return;
+    }
+    if(format==="glb" || format==="gltf"){
+      const exporter=new win.THREE.GLTFExporter();
+      exporter.parse(model,(result)=>{
+        if(format==="glb"){
+          downloadBlob(result,"model.glb","model/gltf-binary");
+        }else{
+          const str=JSON.stringify(result,null,2);
+          downloadBlob(str,"model.gltf","model/gltf+json");
+        }
+        toast("فایل "+(format.toUpperCase())+" دانلود شد","success");
+      },{binary:format==="glb"});
+      return;
+    }
+    if(format==="json"){
+      const exporter=new win.THREE.GLTFExporter();
+      exporter.parse(model,(result)=>{
+        const str=JSON.stringify(result,null,2);
+        downloadBlob(str,"model.json","application/json");
+        toast("فایل JSON دانلود شد","success");
+      },{binary:false});
+      return;
+    }
+  }catch(err){
+    toast("خطا در خروجی سه‌بعدی: "+err.message,"error");
+  }
+}
+
+function downloadBlob(data,filename,mime){
+  const blob = data instanceof Blob ? data : new Blob([data],{type:mime||"application/octet-stream"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+
+$("btnDownload").addEventListener("click",()=>{
+  const fmt=exportFormat.value;
+  if(fmt==="html"){
+    const p=currentProject();if(!p)return;
+    const h=buildFullHTML(p.files);if(!h)return toast("اول چیزی بساز","error");
+    downloadBlob(h,(p.name||"app")+".html","text/html");
+    toast("دانلود شد","success");
+  }else{
+    export3D(fmt);
+  }
+});
+
 $("tabPreview").addEventListener("click",()=>{$("tabPreview").classList.add("active");$("tabCode").classList.remove("active");previewFrame.style.display="block";codeEditor.style.display="none"});
 $("tabCode").addEventListener("click",()=>{$("tabCode").classList.add("active");$("tabPreview").classList.remove("active");previewFrame.style.display="none";codeEditor.style.display="block"});
 codeEditor.addEventListener("input",()=>{const p=currentProject();if(p){p.files[state.activeFile]=codeEditor.value;saveState()}});
@@ -580,13 +647,6 @@ $("btnCopy").addEventListener("click",async()=>{
   if(!code)return toast("کدی نیست","error");
   try{await navigator.clipboard.writeText(code);toast("کپی شد","success")}
   catch{const ta=document.createElement("textarea");ta.value=code;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();toast("کپی شد","success")}
-});
-$("btnDownload").addEventListener("click",()=>{
-  const p=currentProject();if(!p)return;
-  const h=buildFullHTML(p.files);if(!h)return toast("اول چیزی بساز","error");
-  const b=new Blob([h],{type:"text/html"});const a=document.createElement("a");
-  a.href=URL.createObjectURL(b);a.download=(p.name||"app")+".html";a.click();URL.revokeObjectURL(a.href);
-  toast("دانلود شد","success");
 });
 
 $("btnMenu").addEventListener("click",()=>sidebar.classList.toggle("open"));
